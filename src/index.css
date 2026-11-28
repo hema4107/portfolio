@@ -1,0 +1,143 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* 1. Global design variables */
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --font-heading: 'Space Grotesk', sans-serif;
+
+  --bg-primary: #080b14;
+  --bg-secondary: #101625;
+  --text-primary: #f4f6ff;
+  --text-secondary: #9ba5ba;
+
+  --accent: #65d5ff;
+  --accent-purple: #a78bfa;
+
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 2. White theme variables */
+
+[data-theme="light"] {
+  --bg-primary: #f5f7fc;
+  --bg-secondary: #ffffff;
+  --text-primary: #151a2b;
+  --text-secondary: #667085;
+
+  --accent: #087eb5;
+  --accent-purple: #7952d6;
+
+  --border-color: rgba(20, 30, 50, 0.12);
+}
+
+/* 3. Reset default browser styling */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* 4. React root */
+
+#root {
+  min-height: 100vh;
+}
+
+/* 5. Default typography */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* 6. Image defaults */
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Custom text selection */
+
+::selection {
+  background: var(--accent);
+  color: #080b14;
+}
+
+/* 8. Custom scrollbar */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    var(--accent),
+    var(--accent-purple)
+  );
+  border-radius: 20px;
+}
+
+/* 9. Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+::selection {
+  background: #55d9ff;
+  color: #101827;
+}
