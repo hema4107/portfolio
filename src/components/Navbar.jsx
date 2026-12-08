@@ -136,10 +136,7 @@ function Navbar({ currentPath = "/" }) {
   return (
     <nav className="navbar">
       <div className="navbar-logo">
-        <img
-          src="/public/hlogo.png"
-          alt="Developer Logo"
-        />
+       <img src="/hlogo.png" alt="Developer Logo" />
       </div>
 
       <button

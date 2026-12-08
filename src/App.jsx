@@ -3,7 +3,7 @@ import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Blogs from "./pages/Blogs";
 import Contact from "./pages/Contact";
-
+import heroProfile from "../assets/hh.png";
 import { useState, useEffect, useCallback } from "react";
 import { Routes, Route, useLocation, Link } from "react-router-dom";
 
@@ -144,9 +144,8 @@ const [activeBackground, setActiveBackground] = useState("home");
                       <span className="portal-particle particle-two"></span>
                       <span className="portal-particle particle-three"></span>
                       <span className="portal-particle particle-four"></span>
-
-                      <img
-  src="/src/assets/hh.png"
+<img
+  src={heroProfile}
   alt="Hemamalini"
   className="hero-profile-image"
 />

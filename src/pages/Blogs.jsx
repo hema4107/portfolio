@@ -1,6 +1,7 @@
 
 import "./Blogs.css";
-
+import journey from "../assets/journey.jpeg";
+import about from "../assets/about.jpg";
 const blogs = [
   {
     number: "01",
@@ -10,11 +11,11 @@ const blogs = [
       "A little about my school-day memories, creativity, music, and the interests that shaped who I am today.",
     date: "DEC 2026",
     symbol: (
-      <img
-        src="/src/assets/about.jpg"
-        alt="About"
-        className="blog-symbol-image"
-      />
+     <img
+  src={about}
+  alt="About"
+  className="blog-symbol-image"
+  />
     ),
     readTime: "4 MIN READ",
     url: "https://hemamaliniabout.blogspot.com/2026/12/a-little-about-me-person-behind-code.html",
@@ -27,12 +28,11 @@ const blogs = [
       "How my interest in computers and design led me to frontend development and exploring UI/UX.",
     date: "DEC 2026",
     symbol: (
-      <img
-        src="/src/assets/journey.jpeg"
-        alt="Journey"
-        className="blog-symbol-image"
-      />
-    ),
+<img
+  src={journey}
+  alt="Journey"
+  className="blog-symbol-image"
+/>    ),
     readTime: "4 MIN READ",
     url: "https://hemamaliniabout.blogspot.com/2026/12/my-journey-into-frontend-development.html",
   },
