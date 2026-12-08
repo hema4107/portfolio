@@ -67,15 +67,7 @@
   margin-bottom: 16px;
 }
 
-.education {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-  margin-top: 30px;
-  padding: 18px 0;
-  border-top: 1px solid rgba(85, 217, 255, 0.25);
-  border-bottom: 1px solid rgba(85, 217, 255, 0.25);
-}
+
 
 .education h4 {
   font-size: 16px;
@@ -261,20 +253,21 @@
 }
 
 /* Responsive */
-
 @media (max-width: 768px) {
   .about-section {
-    padding: 0 7% 90px;
+    padding: 15px 7% 90px;
     gap: 35px;
     scroll-margin-top: 90px;
   }
-}
+
   .about-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
   }
 
   .developer-visual {
     height: 280px;
+    min-height: 280px;
   }
 
   .orbit-one {
@@ -285,15 +278,6 @@
   .orbit-two {
     width: 260px;
     height: 150px;
-  }
-
-
-@media (prefers-reduced-motion: reduce) {
-  .about-section *,
-  .about-section *::before,
-  .about-section *::after {
-    animation: none !important;
-    transition: none !important;
   }
 }
 
@@ -459,29 +443,44 @@
 .education:hover h4 {
   color: var(--accent);
 }
-/* =================================
-   MOBILE ABOUT ORBIT FIX
-================================= */
+/* Final responsive About section styles */
 
 @media (max-width: 768px) {
-
   .about-section {
-    overflow: visible;
+    padding: 20px 7% 80px;
+    gap: 40px;
+
+    /* Keep orbit graphics visible without horizontal page overflow */
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
   .about-layout {
     width: 100%;
-    grid-template-columns: 1fr;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
     gap: 25px;
+  }
+
+  .about-text {
+    min-width: 0;
+  }
+
+  .about-heading h2 {
+    font-size: clamp(36px, 8vw, 54px);
+  }
+
+  .about-text h3 {
+    font-size: clamp(26px, 6vw, 36px);
   }
 
   .developer-visual {
     width: 100%;
     min-width: 0;
-    height: 340px;
-    min-height: 340px;
-    overflow: visible;
+    height: 320px;
+    min-height: 320px;
     margin: 10px auto 25px;
+    overflow: visible;
   }
 
   .visual-core {
@@ -500,6 +499,8 @@
   }
 
   .floating-code {
+    max-width: 45%;
+    overflow-wrap: anywhere;
     font-size: 10px;
     padding: 9px 11px;
   }
@@ -518,26 +519,72 @@
     left: 15%;
     top: 35px;
   }
+
+  .education {
+    gap: 18px;
+  }
+
+  .education:hover {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
+  .about-section {
+    padding-inline: 6%;
+    gap: 32px;
+  }
+
+  .about-heading h2 {
+    font-size: clamp(32px, 9vw, 42px);
+    letter-spacing: -1px;
+  }
+
+  .about-text h3 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+
+  .about-text p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
   .developer-visual {
-    height: 300px;
-    min-height: 300px;
+    height: 280px;
+    min-height: 280px;
   }
 
   .orbit-one {
-    width: 195px;
-    height: 195px;
+    width: 190px;
+    height: 190px;
   }
 
   .orbit-two {
-    width: 220px;
-    height: 130px;
+    width: 215px;
+    height: 125px;
   }
 
   .visual-core {
-    width: 115px;
-    height: 115px;
+    width: 110px;
+    height: 110px;
+  }
+
+  .visual-core strong {
+    font-size: 32px;
+  }
+
+  .floating-code {
+    max-width: 45%;
+    font-size: 9px;
+    padding: 8px 9px;
+  }
+
+  .code-one {
+    right: 0;
+  }
+
+  .code-two {
+    left: 0;
   }
 }

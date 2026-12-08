@@ -350,3 +350,21 @@
   color: #c4b5fd;
   gap: 12px;
 }
+/* Make the entire blog card clickable */
+.blog-card {
+  cursor: pointer;
+}
+
+/* Keyboard accessibility */
+.blog-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+@media (max-width: 768px) {
+  .blogs-section {
+    min-height: auto !important;
+    padding-top: 15px !important;
+    padding-bottom: 24px !important;
+    margin-bottom: 0 !important;
+  }
+}

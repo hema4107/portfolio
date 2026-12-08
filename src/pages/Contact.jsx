@@ -35,13 +35,14 @@ function Contact() {
   };
 
   return (
-    <section className="contact-section" id="contact">
-
+    <section className="contact-section contact-page-enter" id="contact">
       <div className="contact-heading">
         <span className="section-label">LET'S CONNECT</span>
+
         <h1>
           Have a project in <span>mind?</span>
         </h1>
+
         <p>
           Have an idea, opportunity or just want to say hello?
           Let's create something meaningful together.
@@ -49,9 +50,7 @@ function Contact() {
       </div>
 
       <div className="contact-layout">
-
         <div className="contact-info">
-
           <span className="contact-status">
             <span className="status-dot"></span>
             OPEN TO OPPORTUNITIES
@@ -93,14 +92,12 @@ function Contact() {
             <strong>LET'S BUILD</strong>
             <span>/&gt;</span>
           </div>
-
         </div>
 
         <form
           className="contact-form"
           onSubmit={handleSubmit}
         >
-
           <div className="form-heading">
             <span>01 / SAY HELLO</span>
             <h3>Send me a message.</h3>
@@ -158,11 +155,8 @@ function Contact() {
           <p className="form-note">
             Let's turn your ideas into something meaningful.
           </p>
-
         </form>
-
       </div>
-
     </section>
   );
 }

@@ -844,3 +844,534 @@
     padding: 28px 18px;
   }
 }
+/* Final responsive overrides */
+
+.projects-section,
+.projects-section * {
+box-sizing: border-box;
+}
+
+.projects-section {
+min-width: 0;
+overflow-x: clip;
+}
+
+.projects-heading p {
+max-width: 680px;
+overflow-wrap: anywhere;
+}
+
+.server-overview {
+min-width: 0;
+gap: 12px;
+}
+
+.server-overview-left {
+min-width: 0;
+}
+
+.projects-grid {
+min-width: 0;
+-webkit-overflow-scrolling: touch;
+}
+
+.project-folder {
+flex-shrink: 0;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+.projects-section {
+padding: 30px 7% 70px;
+}
+
+.projects-heading h2 {
+font-size: clamp(36px, 8vw, 52px);
+}
+
+.server-overview {
+align-items: flex-start;
+flex-wrap: wrap;
+gap: 10px;
+letter-spacing: 1px;
+}
+
+.projects-grid {
+gap: 20px;
+padding: 38px 8px 30px;
+}
+
+.project-folder {
+flex-basis: 245px;
+height: 270px;
+}
+
+.project-modal-overlay {
+padding: 16px;
+}
+
+.project-modal {
+width: 100%;
+max-height: 88vh;
+max-height: 88dvh;
+overflow-y: auto;
+overscroll-behavior: contain;
+padding: 30px 22px;
+}
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+.projects-section {
+padding: 24px 5% 55px;
+}
+
+.projects-heading {
+margin-bottom: 28px;
+}
+
+.projects-heading h2 {
+font-size: clamp(32px, 9vw, 42px);
+letter-spacing: -1px;
+}
+
+.projects-heading p {
+font-size: 13px;
+line-height: 1.7;
+}
+
+.server-overview {
+padding: 12px;
+font-size: 9px;
+}
+
+.projects-grid {
+gap: 16px;
+margin-right: -5%;
+padding: 35px 5% 28px 6px;
+}
+
+.project-folder {
+flex-basis: min(225px, 78vw);
+height: 255px;
+}
+
+.folder-shape {
+height: 220px;
+}
+
+.folder-inside {
+height: 180px;
+padding: 14px 12px;
+}
+
+.folder-front {
+padding: 14px;
+}
+
+.folder-title {
+font-size: 16px;
+}
+
+.folder-scroll-hint {
+gap: 12px;
+font-size: 8px;
+letter-spacing: 1px;
+}
+
+.project-modal-overlay {
+padding: 10px;
+}
+
+.project-modal {
+max-height: 90vh;
+max-height: 90dvh;
+padding: 28px 18px;
+border-radius: 14px;
+}
+
+.project-modal h2 {
+font-size: clamp(28px, 8vw, 36px);
+overflow-wrap: anywhere;
+}
+
+.project-modal-summary {
+font-size: 13px;
+line-height: 1.7;
+}
+
+.project-modal-features {
+padding-left: 18px;
+font-size: 12px;
+}
+
+.project-modal-close {
+top: 10px;
+right: 10px;
+width: 32px;
+height: 32px;
+}
+}
+
+/* Very short screens */
+@media (max-height: 600px) and (min-width: 769px) {
+.project-modal {
+max-height: 92vh;
+max-height: 92dvh;
+overflow-y: auto;
+}
+}
+/* =========================================
+   RESPONSIVE PROJECT FOLDER SCALING
+   Original design — proportionally resized
+========================================= */
+
+@media (max-width: 768px) {
+
+  .projects-section {
+    --folder-size: clamp(170px, 68vw, 270px);
+
+    padding: 30px 5% 60px;
+    overflow-x: clip;
+  }
+
+  /* Heading */
+
+  .projects-heading h2 {
+    font-size: clamp(30px, 7vw, 46px);
+  }
+
+  .projects-heading p {
+    font-size: clamp(12px, 3vw, 15px);
+  }
+
+  /* Directory */
+
+  .server-overview {
+    padding: clamp(10px, 3vw, 15px);
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: clamp(8px, 2.5vw, 11px);
+  }
+
+  /* Horizontal project explorer */
+
+  .projects-grid {
+    display: flex;
+    gap: clamp(12px, 4vw, 30px);
+    padding: 35px 0 30px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* The complete folder */
+
+  .project-folder {
+    flex: 0 0 var(--folder-size);
+    width: var(--folder-size);
+
+    height: var(--folder-size);
+    min-width: 0;
+
+    scroll-snap-align: start;
+  }
+
+  .folder-shape {
+    width: 100%;
+    height: 87%;
+    margin-top: 13%;
+  }
+
+  .folder-back,
+  .folder-front {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Folder tab */
+
+  .folder-tab {
+    width: 39%;
+    height: 11.5%;
+    top: -9.5%;
+  }
+
+  /* Paper */
+
+  .folder-inside {
+    left: 5.5%;
+    right: 5.5%;
+
+    top: -2%;
+    height: 81%;
+
+    padding: 6%;
+    gap: 3%;
+
+    overflow: hidden;
+  }
+
+  .folder-file-icon {
+    font-size: clamp(16px, 6vw, 25px);
+  }
+
+  .folder-file-name {
+    font-size: clamp(12px, 4vw, 17px);
+    overflow-wrap: anywhere;
+  }
+
+  .folder-file-category {
+    font-size: clamp(7px, 2.5vw, 11px);
+    letter-spacing: 0.8px;
+  }
+
+  .folder-description {
+    font-size: clamp(8px, 2.7vw, 11px);
+    line-height: 1.45;
+  }
+
+  .folder-tech {
+    gap: 4px;
+  }
+
+  .folder-tech span {
+    padding: 3px 5px;
+    font-size: clamp(7px, 2.2vw, 9px);
+  }
+
+  .folder-open-label {
+    font-size: clamp(7px, 2.2vw, 9px);
+    letter-spacing: 0.5px;
+  }
+
+  /* Folder cover */
+
+  .folder-front {
+    padding: 6%;
+  }
+
+  .folder-front-top,
+  .folder-front-bottom {
+    font-size: clamp(7px, 2.2vw, 9px);
+    letter-spacing: 0.5px;
+  }
+
+  .folder-front-top span:last-child {
+    font-size: clamp(14px, 4vw, 18px);
+  }
+
+  .folder-front-center {
+    gap: 3%;
+  }
+
+  .folder-symbol {
+    width: 25%;
+    height: auto;
+    aspect-ratio: 1;
+
+    border-radius: 20%;
+    font-size: clamp(18px, 7vw, 28px);
+  }
+
+  .folder-title {
+    max-width: 90%;
+    font-size: clamp(13px, 4.5vw, 18px);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .folder-category {
+    font-size: clamp(7px, 2.5vw, 10px);
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+
+  .folder-front-bottom {
+    left: 6%;
+    right: 6%;
+    bottom: 6%;
+  }
+
+  /* Paper animation scales with folder size */
+
+  .project-folder:hover .folder-inside,
+  .project-folder:focus-visible .folder-inside {
+    transform: translateY(-36%);
+  }
+
+  /* Scroll hint */
+
+  .folder-scroll-hint {
+    font-size: clamp(7px, 2vw, 9px);
+    letter-spacing: 0.5px;
+    gap: 10px;
+  }
+
+  /* No desktop cursor label on touch screens */
+
+  .project-cursor-label {
+    display: none;
+  }
+
+  /* Modal */
+
+  .project-modal-overlay {
+    padding: 12px;
+  }
+
+  .project-modal {
+    width: 100%;
+    max-width: 500px;
+
+    max-height: 88vh;
+    max-height: 88dvh;
+
+    overflow-y: auto;
+    padding: clamp(20px, 5vw, 30px);
+  }
+
+  .project-modal h2 {
+    font-size: clamp(26px, 7vw, 38px);
+  }
+
+}
+
+/* Smaller phones */
+
+@media (max-width: 400px) {
+
+  .projects-section {
+    --folder-size: 68vw;
+  }
+
+  .projects-grid {
+    gap: 12px;
+  }
+
+}
+@media (max-width: 600px) {
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    padding: 24px 8px;
+    overflow-x: hidden;
+  }
+
+  .project-folder {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    flex: initial;
+    font-size: clamp(6px, 2.2vw, 10px);
+  }
+
+  .folder-shape {
+    width: 100%;
+    height: 87%;
+    margin-top: 13%;
+  }
+
+  .folder-inside {
+    width: 100%;
+    height: 81%;
+    padding: 6%;
+    box-sizing: border-box;
+  }
+
+  .folder-tab {
+    width: 39%;
+    height: 10%;
+    font-size: 0.75em;
+  }
+
+  .folder-front {
+    padding: 6%;
+  }
+
+  .folder-symbol {
+    width: 35%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .folder-front h3,
+  .folder-front p,
+  .folder-inside h3,
+  .folder-inside p {
+    font-size: clamp(6px, 2.2vw, 10px);
+    line-height: 1.2;
+  }
+
+  .folder-paper {
+    max-width: 90%;
+  }
+}
+@media (max-width: 600px) {
+  .project-folder {
+    container-type: inline-size;
+  }
+
+  .folder-front h3,
+  .folder-inside h3 {
+    font-size: clamp(9px, 11cqw, 14px) !important;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .folder-front p,
+  .folder-inside p {
+    font-size: clamp(6px, 7cqw, 9px) !important;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .folder-tab {
+    font-size: clamp(5px, 6cqw, 8px) !important;
+    line-height: 1;
+  }
+}
+@media (max-width: 600px) {
+  .project-folder {
+    container-type: inline-size;
+  }
+
+  .project-folder * {
+    font-size: clamp(6px, 7cqw, 11px) !important;
+    line-height: 1.1 !important;
+  }
+
+  .project-folder h1,
+  .project-folder h2,
+  .project-folder h3 {
+    font-size: clamp(8px, 9cqw, 13px) !important;
+  }
+}
+@media (max-width: 600px) {
+  .projects-section {
+    margin-bottom: 0 !important;
+    padding-bottom: 20px !important;
+  }
+}
+@media (max-width: 600px) {
+  .projects-section {
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 20px !important;
+  }
+
+  .projects-grid {
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 12px !important;
+  }
+}

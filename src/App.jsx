@@ -27,15 +27,14 @@ const [activeBackground, setActiveBackground] = useState("home");
   }, []);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
-  useEffect(() => {
+  if (location.hash) return;
+
   window.scrollTo({
     top: 0,
     left: 0,
     behavior: "auto",
   });
-}, [location.pathname]);
+}, [location.pathname, location.hash]);
   useEffect(() => {
   if (location.pathname === "/contact") {
     setActiveBackground("contact");
@@ -110,7 +109,11 @@ const [activeBackground, setActiveBackground] = useState("home");
 </div>
 
       <div className="site-content">
-        <Navbar theme={theme} setTheme={setTheme} />
+       <Navbar
+  theme={theme}
+  setTheme={setTheme}
+  currentPath={location.pathname}
+/>
 
         <Routes>
           <Route

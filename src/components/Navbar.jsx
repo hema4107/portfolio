@@ -1,16 +1,27 @@
 
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
-function Navbar() {
+function Navbar({ currentPath = "/" }) {
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const location = useLocation();
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
+  // Update the active navbar section while scrolling.
   useEffect(() => {
+    if (currentPath !== "/") {
+      setActiveSection("");
+      return;
+    }
+
     const handleScroll = () => {
       const sections = ["home", "about", "projects", "blogs"];
 
-      // Position where the active section is detected
       const marker = window.scrollY + window.innerHeight * 0.35;
 
       let current = "home";
@@ -45,6 +56,7 @@ function Navbar() {
     });
 
     window.addEventListener("resize", handleScroll);
+
     window.addEventListener("hashchange", handleScroll);
 
     handleScroll();
@@ -54,45 +66,82 @@ function Navbar() {
       window.removeEventListener("resize", handleScroll);
       window.removeEventListener("hashchange", handleScroll);
     };
-  }, []);
+  }, [currentPath]);
+
+  // Scroll to the requested section after navigating from another page.
+  useEffect(() => {
+    if (location.pathname !== "/" || !location.hash) {
+      return;
+    }
+
+    const sectionId = location.hash.slice(1);
+
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById(sectionId);
+
+      if (!section) return;
+
+      const navbar = document.querySelector(".navbar");
+
+      const navbarHeight =
+        navbar?.getBoundingClientRect().height || 0;
+
+      const targetPosition =
+        section.getBoundingClientRect().top +
+        window.scrollY -
+        navbarHeight -
+        15;
+
+      window.scrollTo({
+        top: targetPosition,
+        behavior: "auto",
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [location.pathname, location.hash]);
+
   const scrollToSection = (event, id) => {
-  const section = document.getElementById(id);
+    const section = document.getElementById(id);
 
-  // If the section is not on the current page,
-  // allow normal navigation.
-  if (!section) return;
+    // If the section is not on the current page,
+    // allow React Router to navigate normally.
+    if (!section) return;
 
-  event.preventDefault();
+    event.preventDefault();
 
-  const navbar = document.querySelector(".navbar");
-  const navbarHeight = navbar?.getBoundingClientRect().height || 0;
+    const navbar = document.querySelector(".navbar");
 
-  const targetPosition =
-    section.getBoundingClientRect().top +
-    window.scrollY -
-    navbarHeight -
-    15;
+    const navbarHeight =
+      navbar?.getBoundingClientRect().height || 0;
 
-  window.scrollTo({
-    top: targetPosition,
-    behavior: "smooth",
-  });
+    const targetPosition =
+      section.getBoundingClientRect().top +
+      window.scrollY -
+      navbarHeight -
+      15;
 
-  window.history.replaceState(null, "", `/#${id}`);
+    window.scrollTo({
+      top: targetPosition,
+      behavior: "smooth",
+    });
 
-  closeMenu();
-};
+    window.history.replaceState(null, "", `/#${id}`);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
+    closeMenu();
   };
 
   return (
     <nav className="navbar">
+      <div className="navbar-logo">
+        <img
+          src="/public/hlogo.png"
+          alt="Developer Logo"
+        />
+      </div>
 
-     <div className="navbar-logo">
-  <img src="/public/hlogo.png" alt="Developer Logo" />
-</div>
       <button
         className="menu-toggle"
         onClick={() => setMenuOpen(!menuOpen)}
@@ -102,50 +151,59 @@ function Navbar() {
       </button>
 
       <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-
-        <a
-          href="/#home"
-          onClick={(event) => scrollToSection(event, "home")}
+        <Link
+          to="/#home"
+          onClick={(event) => {
+            scrollToSection(event, "home");
+            closeMenu();
+          }}
           className={activeSection === "home" ? "active" : ""}
         >
           Home
-        </a>
+        </Link>
 
-        <a
-          href="/#about"
-          onClick={(event) => scrollToSection(event, "about")}
+        <Link
+          to="/#about"
+          onClick={(event) => {
+            scrollToSection(event, "about");
+            closeMenu();
+          }}
           className={activeSection === "about" ? "active" : ""}
         >
           About
-        </a>
+        </Link>
 
-        <a
-          href="/#projects"
-          onClick={(event) => scrollToSection(event, "projects")}
+        <Link
+          to="/#projects"
+          onClick={(event) => {
+            scrollToSection(event, "projects");
+            closeMenu();
+          }}
           className={activeSection === "projects" ? "active" : ""}
         >
           Projects
-        </a>
+        </Link>
 
-        <a
-          href="/#blogs"
-          onClick={(event) => scrollToSection(event, "blogs")}
+        <Link
+          to="/#blogs"
+          onClick={(event) => {
+            scrollToSection(event, "blogs");
+            closeMenu();
+          }}
           className={activeSection === "blogs" ? "active" : ""}
         >
           Blogs
-        </a>
-
+        </Link>
       </div>
 
       <div className="nav-actions">
-
         <a
-  href="/resume.pdf"
-  download="Hemamalini_V_CV.pdf"
-  className="cv-download-button"
->
-  Download CV <span>↓</span>
-</a>
+          href="/resume.pdf"
+          download="Hemamalini_V_CV.pdf"
+          className="cv-download-button"
+        >
+          Download CV <span>↓</span>
+        </a>
 
         <Link
           to="/contact"
@@ -154,9 +212,7 @@ function Navbar() {
         >
           Contact ↗
         </Link>
-
       </div>
-
     </nav>
   );
 }

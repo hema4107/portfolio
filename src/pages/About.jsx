@@ -50,8 +50,10 @@ function About() {
 
           <div className="visual-core">
             <span>&lt;</span>
-            <strong>HE</strong>
-            <span>/&gt;</span>
+             <div className="navbar-logo">
+  <img src="/public/hlogo.png" alt="Developer Logo" />
+</div>
+            <span>&gt;</span>
           </div>
 
           <div className="floating-code code-one">
