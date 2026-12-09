@@ -51,7 +51,7 @@ function About() {
           <div className="visual-core">
             <span>&lt;</span>
              <div className="navbar-logo">
-  <img src="/public/hlogo.png" alt="Developer Logo" />
+<img src="/hlogo.png" alt="Developer Logo" />
 </div>
             <span>&gt;</span>
           </div>
