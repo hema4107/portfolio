@@ -3,7 +3,7 @@ import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Blogs from "./pages/Blogs";
 import Contact from "./pages/Contact";
-import heroProfile from "../assets/hh.png";
+import heroProfile from "./assets/hh.png";
 import { useState, useEffect, useCallback } from "react";
 import { Routes, Route, useLocation, Link } from "react-router-dom";
 
