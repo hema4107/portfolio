@@ -3,13 +3,24 @@ import { useEffect } from "react";
 import "./LoadingScreen.css";
 
 function LoadingScreen({ onComplete }) {
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      onComplete();
-    }, 4000);
+ useEffect(() => {
+  const previousHtmlOverflow = document.documentElement.style.overflow;
+  const previousBodyOverflow = document.body.style.overflow;
 
-    return () => clearTimeout(timer);
-  }, [onComplete]);
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+
+  const timer = setTimeout(() => {
+    onComplete();
+  }, 4000);
+
+  return () => {
+    clearTimeout(timer);
+
+    document.documentElement.style.overflow = previousHtmlOverflow;
+    document.body.style.overflow = previousBodyOverflow;
+  };
+}, [onComplete]);
 
   return (
     <div className="loading-screen">

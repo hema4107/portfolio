@@ -2277,3 +2277,6 @@ body {
     letter-spacing: 0.5px;
   }
 }
+body:has(.loading-screen) {
+  overflow: hidden;
+}
