@@ -40,7 +40,7 @@ const projects = [
       "LocalStorage-based frontend data handling",
     ],
     tech: ["HTML", "CSS", "JavaScript"],
-    github: "",
+    github: "https://github.com/hema4107/MakkalConnect.git",
     node: "DATA NODE",
     symbol: "⌂",
   },
